@@ -1,1 +1,63 @@
-"""Domain models and pure financial calculation engine."""
+"""Domain exports for La Matería Cost Lite."""
+
+from cost_lite.domain.engine import (
+    allocate_largest_remainder,
+    calculate_exchange_rate,
+    calculate_purchase,
+    normalize_currency,
+    normalize_unit,
+    parse_decimal,
+    round_clp,
+    round_unit_cost,
+    unit_price_from_line_total,
+)
+from cost_lite.domain.models import (
+    BASE_CURRENCY,
+    DEFAULT_CURRENCIES,
+    DIRECT_EXPENSE_CATEGORIES,
+    IMPORT_EXPENSE_CATEGORIES,
+    AllocationMethod,
+    CalculationResult,
+    ExpenseAllocationBreakdown,
+    ExpenseCalculationResult,
+    ExpenseInput,
+    LineCalculationResult,
+    PriceSimulationResult,
+    PurchaseCalculationInput,
+    PurchaseLineInput,
+    PurchaseType,
+)
+from cost_lite.domain.simulator import (
+    simulate_from_net_price,
+    simulate_from_target_margin,
+    simulate_from_target_markup,
+)
+
+__all__ = [
+    "BASE_CURRENCY",
+    "DEFAULT_CURRENCIES",
+    "DIRECT_EXPENSE_CATEGORIES",
+    "IMPORT_EXPENSE_CATEGORIES",
+    "AllocationMethod",
+    "CalculationResult",
+    "ExpenseAllocationBreakdown",
+    "ExpenseCalculationResult",
+    "ExpenseInput",
+    "LineCalculationResult",
+    "PriceSimulationResult",
+    "PurchaseCalculationInput",
+    "PurchaseLineInput",
+    "PurchaseType",
+    "allocate_largest_remainder",
+    "calculate_exchange_rate",
+    "calculate_purchase",
+    "normalize_currency",
+    "normalize_unit",
+    "parse_decimal",
+    "round_clp",
+    "round_unit_cost",
+    "simulate_from_net_price",
+    "simulate_from_target_margin",
+    "simulate_from_target_markup",
+    "unit_price_from_line_total",
+]
