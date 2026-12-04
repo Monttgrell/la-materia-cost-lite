@@ -1,0 +1,66 @@
+name: Build Portable Packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install --upgrade pip
+          .venv\Scripts\pip.exe install -r requirements-dev.txt
+          .venv\Scripts\pip.exe install --no-deps --no-build-isolation -e .
+      - name: Run tests before packaging
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: .venv\Scripts\pytest.exe -v
+      - name: Build Windows portable ZIP
+        shell: pwsh
+        run: .\scripts\build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LaMateriaCostLite-windows-x86_64
+          path: dist/LaMateriaCostLite-*-windows-x86_64-portable.zip
+
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-14
+            arch_label: arm64
+          - runner: macos-15-intel
+            arch_label: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install --no-deps --no-build-isolation -e .
+      - name: Run tests before packaging
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: pytest -v
+      - name: Build macOS portable ZIP
+        run: |
+          chmod +x scripts/build_macos.sh
+          ./scripts/build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LaMateriaCostLite-macos-${{ matrix.arch_label }}
+          path: dist/LaMateriaCostLite-*-macos-*-portable.zip

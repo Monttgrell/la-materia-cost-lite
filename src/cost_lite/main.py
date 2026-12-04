@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QApplication
 
 from cost_lite import APP_NAME, __version__
@@ -28,6 +29,11 @@ def main(override_data_dir: Path | None = None) -> int:
     ctx = AppContext(override_data_dir=override_data_dir, run_auto_backup=True)
     window = MainWindow(ctx)
     window.show()
+
+    smoke_ms = os.environ.get("COST_LITE_SMOKE_EXIT_MS", "").strip()
+    if smoke_ms.isdigit() and int(smoke_ms) > 0:
+        QTimer.singleShot(int(smoke_ms), app.quit)
+
     return app.exec()
 
 
