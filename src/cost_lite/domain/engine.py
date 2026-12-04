@@ -265,7 +265,8 @@ def calculate_purchase(calc_input: PurchaseCalculationInput) -> CalculationResul
             errors=errors,
         )
 
-        method = exp.allocation_method or calc_input.default_allocation_method
+        raw_method = exp.allocation_method or calc_input.default_allocation_method
+        method = AllocationMethod(raw_method)
 
         if (
             resolved_rate is not None
